@@ -9,27 +9,27 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.10\n"
 
-#: MultTreeView.php:126
+#: MultTreeView.php:169
 msgid "MultTreeView"
 msgstr "Multiboomweergave"
 
 #: MultTreeView.php:175
 msgid "A treeview-diagram, showing the ancestors and descendants of an individual."
-msgstr "Een boomdiagram dat de voorouders en nakomelingen van een persoon toont."
+msgstr "Een zandloperdiagram dat de voorouders en nakomelingen van een persoon toont."
 
 #: app/Http/RequestHandlers/MultTreeViewRH.php:87
 msgid "Check tree of %s"
-msgstr "Controleer interactieve boom van %s"
+msgstr "Controleer zandloperdiagram van %s"
 
 #: app/Http/RequestHandlers/MultTreeViewRH.php:94
 msgid "Tree of %s"
-msgstr "Interactieve boom van %s"
+msgstr "Zandloperdiagram van %s"
 
 #: app/Http/RequestHandlers/MultTreeViewRH.php:94
 msgid "List of Individuals"
-msgstr "Personen"
+msgstr "Lijst van personen"
 
 #: resources/views/admin/trees-duplicates.phtml:45
 msgid "Interactive check"
@@ -59,7 +59,7 @@ msgstr "sluiten "
 msgid "count"
 msgstr "aantal"
 
-#: Toevoeging controlepaneel
+#: Ergänzung Config-Panel
 msgid "Options for stricter selection through additional clauses"
 msgstr "Opties voor strengere selectie door aanvullende clausules"
 
@@ -74,10 +74,35 @@ msgstr "(weggelaten)"
 
 #: Ergänzung CCE-Anbindung
 msgid "Add this records to the clippings cart"
-msgstr "Voeg deze records toe aan de stamboomknipsels"
+msgstr "Deze records toevoegen aan de stamboomknipsels"
 
 msgid "Date check performed on facts of type"
 msgstr "Datumcontrole uitgevoerd op feiten van het type"
 
 msgid "Name check performed only for table field 'n_type'"
 msgstr "Naamcontrole alleen uitgevoerd voor tabelveld 'n_type'"
+
+#: FamilyTreeAssistant.php:172
+msgid "Family trees Assistant"
+msgstr "Stamboombeheer - Assistent"
+
+msgid "%s individuals are listed in this tree"
+msgstr "%s personen worden vermeld in deze stamboom"
+
+msgid "%s individuals are related to "
+msgstr "%s personen zijn verwant aan "
+
+msgid "%s individuals are not related to "
+msgstr "%s personen zijn niet verwant aan "
+
+msgid "group "
+msgstr "groep "
+
+msgid "execute"
+msgstr "uitvoeren"
+
+msgid "This module expands functions of managing family trees—‘Find duplicate individuals’ and ‘Find unrelated individuals’."
+msgstr "Deze module breidt de functies voor het beheren van stambomen uit — ‘Dubbele personen zoeken’ en ‘Niet-verwante personen zoeken’."
+
+msgid "Sort by counts"
+msgstr "Sorteren op aantallen"
