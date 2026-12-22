@@ -19,18 +19,21 @@ use HuHwt\WebtreesMods\FamilyTreeAssistant\Http\RequestHandlers\FTA_ClippingsCar
  * @var string                            $title
  * @var bool                              $aliases
  * @var bool                              $associates
+ * @var bool                              $sortcounts
+ * @var string                            $total_individuals
  * @var Individual                        $root
+ * @var float                             $connected_to_root
  * @var array<Collection<int,Individual>> $individual_groups
  * @var Tree                              $tree
  * @var string                            $modRoot
  * @var bool                              $withCCE
  */
 
-    $count_uic  = 0;
+    $count_uic          = 0;
     foreach ($individual_groups as $group) {
-        $count_uic += $group->count();
+        $count_uic += count($group);
     }
-    $group_n    = 0;
+    $group_n            = 0;
 
     $classCCEadapter    = 'noCCEadapter';   // there is no CCE instance active ...      -> display: none
     $urlCCEadapter      = '';               // ... so is no need to define a data-definition ...
@@ -59,6 +62,7 @@ use HuHwt\WebtreesMods\FamilyTreeAssistant\Http\RequestHandlers\FTA_ClippingsCar
 <form method="post" action="<?= e(route(UnconnectedActionUIC::class, ['tree' => $tree->name()])) ?>">
     <?= view('components/checkbox-inline', ['label' => I18N::translate('Include associates'), 'checked' => $associates, 'name' => 'associates']) ?>
     <?= view('components/checkbox-inline', ['label' => I18N::translate('Include aliases'), 'checked' => $aliases, 'name' => 'aliases']) ?>
+    <?= view('components/checkbox-inline', ['label' => I18N::translate('Sort by counts'), 'checked' => $sortcounts, 'name' => 'sortcounts']) ?>
 
     <button type="submit" class="btn btn-primary">
         <?= I18N::translate('execute') ?>
@@ -66,6 +70,10 @@ use HuHwt\WebtreesMods\FamilyTreeAssistant\Http\RequestHandlers\FTA_ClippingsCar
 
     <?= csrf_field() ?>
 </form>
+
+<h5 class="uic-h5" ><?= I18N::translate('%s individuals are listed in this tree', $total_individuals) ?></h5>
+
+<h5 class="uic-h5" ><?= I18N::translate('%s individuals are related to ', I18N::number($connected_to_root)) . $root->fullName() ?></h5>
 
 <h4 id="uic-header" class="uic-h4" <?= $urlCCEadapter ?> ><?= I18N::translate('%s individuals are not related to ', I18N::number($count_uic)) . $root->fullName() ?></h4>
 

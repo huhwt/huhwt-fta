@@ -1,15 +1,17 @@
 ℍ&ℍwt - HuH Extensions for webtrees - Multi-Treeview
 ============================
 
-[![Latest Release](https://img.shields.io/github/v/release/huhwt/huhwt-mtv)][1]
+[![Latest Release](https://img.shields.io/github/v/release/huhwt/huhwt-fta)][1]
 [![webtrees major version](https://img.shields.io/badge/webtrees-v2.2-green)][2]
-[![Downloads](https://img.shields.io/github/downloads/huhwt/huhwt-mtv/total)]()
+[![Downloads](https://img.shields.io/github/downloads/huhwt/huhwt-fta/total)]()
+
+**English** (Translated by DEEPL) . [Deutsch](./README-MTV.de.md) (Original) . 
 
 Extensions for webtrees to check and display duplicate Individuals in the database.
 
 This is a webtrees 2.2 module - It cannot be used with webtrees 2.1.
 
-For webtrees 2.1 use the latest release v2.1.20.0 of the huhwt-mtv Branch 2.1.
+For webtrees 2.1 use the latest release v2.1.20.0 of the [huhwt-mtv Branch 2.1](https://github.com/huhwt/huhwt-mtv/releases/tag/v2.1.20.0).
 
 Attention:
 ~~~

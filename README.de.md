@@ -1,55 +1,46 @@
-ℍ&ℍwt - HuH Extensions for webtrees - Multi-Treeview
+ℍ&ℍwt - HuH Extensions for webtrees - Family Tree Assistant
 ============================
 
-[![Latest Release](https://img.shields.io/github/v/release/huhwt/huhwt-mtv)][1]
+[![Latest Release](https://img.shields.io/github/v/release/huhwt/huhwt-fta)][1]
 [![webtrees major version](https://img.shields.io/badge/webtrees-v2.2-green)][2]
-[![Downloads](https://img.shields.io/github/downloads/huhwt/huhwt-mtv/total)]()
+[![Downloads](https://img.shields.io/github/downloads/huhwt/huhwt-fta/total)]()
 
-Erweiterungen für Webtrees zur Prüfung und Anzeige von Duplikaten und anderen Inkonsistenzen in der Datenbank.
+**Deutsch** (Original) . [English](./README.md) (Translated by DEEPL)
 
-Dies ist ein webtrees 2.2 Modul - kann nicht mit webtrees 2.1 benutzt werden.
+# Erweiterungen für Webtrees-Admin-Aktionen
+ * A) Überprüfung und Anzeige doppelter Personen in der Datenbank – **MTV** – MultTreeView
+ * B) Überprüfung und Anzeige nicht verwandter Personen in der Datenbank – **UIC** – UnrelatedIndividualsCheck
 
-Für Systeme mit webtrees 2.1 bitte das letzte Release aus dem huhwt-mtv Branch 2.1 verwenden.
+Dies ist ein Webtrees 2.2-Modul – es kann nicht mit Webtrees 2.1 verwendet werden.
 
-Hinweis:
+Achtung:
 ~~~
-   Dieses Modul muss in einer PHP 8.3(aufwärts) System-Umgebung betrieben werden.
+  Dieses Modul erfordert ein System mit PHP 8.3 oder höher.
 ~~~
 
-Einführung
------------
+## Beschreibung
+------------
 
-Wenn man ein paar Jahre in einem der großen Genealogie-Dienste gearbeitet hat, ist die Chance groß, dass Sie durch die Nutzung von Abgleichsdiensten auch Duplikate erhalten, da die Qualität der Daten manchmal recht fragwürdig ist.
+In der **Verwaltung**-Ansicht befindet sich ein der Bereich **Stammbäume**, welcher die in Ihrer **Webtrees**-Installation abgebildeten Stammbäume auflistet; klick auf einen Stammbaum öffnet die Ansicht **Stammbäume verwalten**. In dieser Ansicht gibt es einen Abschnitt, welcher Funktionen zur Überprüfung der Genealogie-Daten bietet. Zwei dieser Funktionen - **Finde Duplikate** und **Finde unverbundene Personen** - wurden verbessert und erweitert, indem zusätzliche Informationen und Aktionen angezeigt werden. Die hier angebotenen Funktionen ersetzen/überlagern die in Webtrees eingebauten Funktionen.
 
-Dann ist es praktisch eine Funktion zu haben, um die Daten mit visuellen Hilfsmitteln nicht nur für jeden Abgleich einzeln, sondern auf einem Bildschirm gleichzeitig zu prüfen.
+### Finde Duplikate - MTV
+Dieses Modul deckt alle Funktionen des früheren **huhwt-mtv** ab (welches künftig nicht mehr separat gepflegt wird), wie [hier](./README-MTV.de.md) beschrieben.
 
-Die Abgleichliste in der 'Duplikate'-Ansicht für 'Personen' wird um einen Eintrag 'Interaktiver Vergleich' erweitert, der ein 'Interaktives Sanduhr-Diagramm' für jedes Individuum zusammen auf dem Bildschirm anzeigt. Dies geschieht auch wenn mehr als 2 Personen von der Funktion erfasst werden.
+### Finde unverbundene Personen - UIC 
+Dieses Modul führt eine neu gestaltete Ansicht „ℍ Finde unverbundene Personen“ ein.
 
-Beschreibung des Verfahrens
----------------------------
+Die Übersicht ist erweitert um Angaben zu den Anzahlen der jeweils gelisteten Personen. Aufgeführt werden
+ * Gesamtzahl Personen im Stambaum
+ * Gesamtzahl Personen verbunden mit der Startperson
+ * Anzahl der nicht mit der Startperson verbundener Personen
 
-Duplikate werden über den Abgleich von Ereignissen zu Personen ermittelt. Beim Import des GEDcom in Webtrees werden die Dateninhalte auf diverse Tabellen verteilt. Ereignisse sind im GEDcom durch spezielle TAGs gekennzeichnet, diesen sind jeweils ein Ereignisdatum zugeordnet. In Webtrees werden diese Inhalte in der Tabelle wt_dates abgelegt, dem Datum wird die TAG-Kennung des Ereignisses als d_fact beigegeben. Personen haben Namen, diese werden in Webtrees in der Tabelle wt_name abgelegt. In beiden Tabellen stehen zu jedem Eintrag auch die XREFs, so dass differenziert werden kann, welcher Person-ID der Eintrag zugerechnet werden soll. Der Abgleich erfolgt durch Analyse, welche Ereignisse mit gleichem Datum bei welchen Personen mit gleichem Namen stattgefunden haben, diese werden dann als potentielle Duplikate ausgegeben.
+Die Ansicht lässt sich dahingehend steuern, dass man
+ * auch die verbundenen Personen komplett mit auflistet (im Default werden nur die unverbundenen gezeigt)
+ * bei den angezeigten Personen auch Alias-Namen mit anzeigt
+ * die Ansicht aufsteigend nach Anzahl der Personen in den identifizierten Gruppen sortiert (im Default werden die Gruppen in der Reihenfolge gezeigt, welche sich aus dem Durchlaufen der Datenbank ergab)
 
-Und hier wird es schwierig. Jedes beliebige Event mit Datum ist in wt_dates gelistet. Und als Eintrag in wt_name wird nicht nur das offizielle NAME-TAG übernommen, sondern auch TAGs wie _MARNM oder _AKA, welche als legacy oder individuell deklariert sind. Die Inhalte dieser TAGs sind nicht so signifikant wie der Inhalt des NAME-TAG - da steht ja der komplette Personenname mit allen Bestandteilen drin. Wenn also alle beliebigen Ereignisse mit nicht differenzierten Namen in Bezug gebracht werden, ist die Wahrscheinlichkeit eher hoch, dass im Ergebnis Ungereimtheiten auftreten - Garbage in, Garbage out.
-
-Ein gewisse Schärfung des Ergebnisses hatte ich durch eine zusätzliche Klausel in der grundlegenden Abfrage im Modul 'app/Services/AdminService.php' erreicht. Durch Einschränkung der Abfrage auf solche Einträge, welche nur das NAME-TAG enthalten, wurden es weniger Duplikat-Meldungen. Eine weitere Verringerung ergab sich, wenn nur relevante Events gefiltert werden, das wären BIRT, CHR, BAPM, DEAT, BURI als Inhalte des Feldes d_fact in wt_dates.
-
-Damit man nicht in den Code des Webtrees-Kern eingreifen muss, sind diese Optionen jetzt als eigene Funktion ausgegliedert, werden also nicht mehr zwangsläufig durch ein Webtrees-Update überschrieben. Man aktiviert sie über "Einstellungen" in der Verwaltung-Alle Module-Übersicht. Sind sie inaktiv, läuft weiterhin die originale Webtrees-Funktion, ist eine oder beide aktiv, wird die Abfrage entsprechend angepasst ausgeführt.
-
-In den Einstellungen lassen sich die für den Abgleich relevanten Datums-Referenzen gezielt festlegen, bis hin zum kompletten Unterbleiben, dann wird nur auf übereinstimmende Namen geprüft. Damit lassen sich auch Situationen ermitteln, in denen Personen tatsächlich mehrfach im Stammbaum vorhanden sind, es bei den Daten aber unterschiedliche Werte gibt - Beispiel: Eine Person wurde mehrfach aus unterschiedlichen Quellen übernommen - Eintrag A Geburts- und Taufdatum unterschiedlich, Eintrag B (fälschlicherweise) Geburts- und Taufdatum mit gleichem Wert belegt, alle anderen Angaben gleich ... es handelt sich tatsächlich um die gleiche Person. Der Abgleich über Name und Daten erkennt diese Situation nicht.
-
-Interaktives Sanduhr-Diagramm
------------------------------
-
-Für jede der als potentielle Duplikate eingeschätzte Personen wird eine eigene Ansicht erzeugt, analog der Webtrees-Kernfunktion 'Interaktives Sanduhr-Diagramm' - also die jeweilige Person mit Partner(n) in der Mitte und je bis zu 4 Generationen an Nachfahren nach links und Vorfahren nach rechts angeordnet. Die Ansicht ist gegenüber der Kernfunktion eingeschränkt, so wird sie zum Beispiel bei Klick in die Ansicht nicht automatisch erweitert.
-
-Die Personen mit ihren Partnern werden in einer Box angezeigt mit ihrem Namen (ergänzt um die Kennung) und Lebensspanne. Ein Klick in diese Box ergänzt die Informationen um die konkreten Einträge zu Geburt und Tod, fallweise ergänzt um Ehe und Scheidung. In der erweiterten Box steht neben dem Namen nun auch ein Icon. Ein Klick auf dieses Icon öffnet ein neues eigenes origäres Interaktives Sanduhr-Diagramm für die jeweilige Person in einem neuen Browser-Tab.
-
-Ein weiterer Klick in die erweiterte Box setzt sie wieder auf den Ausgangzustand zurück.
-
-##### Hinweise:
-##### Falls das Erweiterungs-Modul ['huhwt-xtv'](https://github.com/huhwt/huhwt-xtv) installiert/aktiviert ist, wird anstelle des Webtrees-Moduls 'Interaktives Sanduhr-Diagramm' das 'ℍ Interaktives Sanduhr-Diagramm XT' aufgerufen.
-##### Falls das Erweiterungs-Modul ['huhwt-cce'](https://github.com/huhwt/huhwt-cce) installiert/aktiviert ist, kann man die angezeigten Personen in den Sammelbehälter 'ℍ Sammelbehälter' übernehmen.
+##### Hinweis:
+##### Wenn das Erweiterungsmodul [‚huhwt-cce‘](https://github.com/huhwt/huhwt-cce) installiert/aktiviert ist, können Sie die angezeigten Personen zum „ℍ Sammelbehälter“ hinzufügen. Diese Option wird durch ein Einkaufskorb-/Einkaufwagen-Symbol in der Ansicht dargestellt.
 
 Installation und Upgrading
 --------------------------
@@ -72,10 +63,10 @@ Development
 
 ...
 
-Bugs and feature requests
--------------------------
-If you experience any bugs or have a feature request for this theme you can [create a new issue][3].
+Fehler und Funktionswünsche
+---------------------------
+Sollten Sie auf Fehler stoßen oder einen Funktionswunsch für dieses Theme haben, können Sie [ein neues Ticket erstellen][3].
 
-[1]: https://github.com/huhwt/huhwt-mtv/releases/latest
+[1]: https://github.com/huhwt/huhwt-fta/releases/latest
 [2]: https://webtrees.net/download
-[3]: https://github.com/huhwt/huhwt-mtv/issues?state=open
+[3]: https://github.com/huhwt/huhwt-fta/issues?state=open

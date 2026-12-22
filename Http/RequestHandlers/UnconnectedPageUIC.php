@@ -25,6 +25,7 @@ use Fisharebest\Webtrees\Http\ViewResponseTrait;
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\Individual;
 use Fisharebest\Webtrees\Registry;
+use Fisharebest\Webtrees\Statistics;
 use Fisharebest\Webtrees\Validator;
 use Illuminate\Support\Collection;
 use Psr\Http\Message\ResponseInterface;
@@ -48,6 +49,7 @@ final class UnconnectedPageUIC implements RequestHandlerInterface
         $user       = Validator::attributes($request)->user();
         $aliases    = Validator::queryParams($request)->boolean('aliases', false);
         $associates = Validator::queryParams($request)->boolean('associates', false);
+        $sortcounts = Validator::queryParams($request)->boolean('sortcounts', false);
 
         // Connect individuals using these links.
         $links = ['FAMS', 'FAMC'];
@@ -85,6 +87,8 @@ final class UnconnectedPageUIC implements RequestHandlerInterface
 
         /** @var Individual[][] */
         $individual_groups = [];
+        $individual_group0 = [];
+        $_ig               = 0;
 
         foreach ($components as $component) {
             // Allow for upper/lower-case mismatches, and all-numeric XREFs
@@ -97,10 +101,24 @@ final class UnconnectedPageUIC implements RequestHandlerInterface
                     ->get()
                     ->map(Registry::individualFactory()->mapper($tree))
                     ->filter();
+            } else {
+                $individual_group0[] = DB::table('individuals')
+                    ->where('i_file', '=', $tree->id())
+                    ->whereIn('i_id', $component)
+                    ->get()
+                    ->map(Registry::individualFactory()->mapper($tree))
+                    ->filter();
             }
+            $_ig++;
+        }
+        if ($sortcounts) {
+            usort($individual_groups, static fn (Collection $x, Collection $y): int => count($x) <=> count($y));
         }
 
-        // usort($individual_groups, static fn (Collection $x, Collection $y): int => count($x) <=> count($y));
+        $statistics             = Registry::container()->get(Statistics::class);
+        $total_individuals      = $statistics->totalIndividuals();
+
+        $connected_to_root      = (float) count($individual_group0[0]);
 
         $modRoot = $this->modRoot();
 
@@ -114,11 +132,20 @@ final class UnconnectedPageUIC implements RequestHandlerInterface
             'title'             => $title,
             'aliases'           => $aliases,
             'associates'        => $associates,
+            'sortcounts'        => $sortcounts,
+            'total_individuals' => $total_individuals,
             'root'              => $root,
+            'connected_to_root' => $connected_to_root,
             'individual_groups' => $individual_groups,
             'tree'              => $tree,
             'modRoot'           => $modRoot,       // EW.H - MOD ... root of this module
             'withCCE'           => $withCCE,
         ]);
     }
+
+}
+
+function cmp_cnt(Collection $x, Collection $y) {
+    if (count($x) == count($y)) { return 0; }
+    return (count($x) < count($y) ? -1 : 1);
 }

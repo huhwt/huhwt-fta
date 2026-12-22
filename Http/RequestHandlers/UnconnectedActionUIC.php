@@ -33,6 +33,7 @@ final class UnconnectedActionUIC implements RequestHandlerInterface
         return redirect(route(UnconnectedPageUIC::class, [
             'aliases'    => Validator::parsedBody($request)->boolean('aliases', false),
             'associates' => Validator::parsedBody($request)->boolean('associates', false),
+            'sortcounts' => Validator::parsedBody($request)->boolean('sortcounts', false),
             'tree'       => Validator::attributes($request)->tree()->name(),
         ]));
     }

@@ -5,13 +5,13 @@
 [![webtrees major version](https://img.shields.io/badge/webtrees-v2.2-green)][2]
 [![Downloads](https://img.shields.io/github/downloads/huhwt/huhwt-fta/total)]()
 
- * Extensions for webtrees admin actions
- * A) Check and display duplicate individuals in the database - MTV - MultTreeView
- * B) Check and display unrelated individuals in the database - UIC - Unconnected(IndividualsCheck)
+**English** (Translated by DEEPL) . [Deutsch](./README.de.md) (Original) . 
+
+# Extensions for webtrees admin actions
+ * A) Check and display duplicate individuals in the database - **MTV** - MultTreeView
+ * B) Check and display unrelated individuals in the database - **UIC** - UnrelatedIndividualsCheck
 
 This is a webtrees 2.2 module - It cannot be used with webtrees 2.1.
-
-For webtrees 2.1 use the latest release v2.1.20.0 of the huhwt-mtv Branch 2.1.
 
 Attention:
 ~~~
@@ -21,15 +21,26 @@ Attention:
 Description
 -----------
 
-In the Control Panel there is the range regarding the Family trees in your webtrees installation. In this range there is a slot offering functions for checking the Genealogy data. 2 of these functions have been enhanced and extended by displaying additional informations and actions as well as the option to transfer the XREFs of the displayed individuals to ['huhwt-cce'] for further analysis.
+The **Control panel** view includes a section called **Family trees**, which lists the family trees displayed in your **Webtrees** installation; clicking on a family tree opens the **Manage family trees** view. This view includes a section that provides functions for verifying genealogy data. Two of these functions—**Find duplicates** and **Find unrelated individuals**—have been improved and expanded to display additional information and actions. The functions offered here replace/overlay the built-in functions in Webtrees.
 
-This module covers all the features of the former **'huhwt-mtv'** (which will no longer be maintained in the future) as described in 
-the [description taken from there](/README-MTV.md).
+### Find duplicates - MTV
+This module covers all the functions of the former **huhwt-mtv** (which will no longer be maintained separately in the future), as described [here](./README-MTV.de.md).
 
-This module introduces a redesigned view of "Find unrelated individuals".
+### Find unrelated individuals - UIC
+This module introduces a redesigned “ℍ Find unrelated individuals” view.
+
+The view has been expanded to include information on the number of individuals listed in each category. It lists:
+ * Total number of individuals in the family tree
+ * Total number of individuals connected to the starting person
+ * Number of individuals not connected to the starting person
+
+The view can be configured so that you can
+ * also list all connected individuals (by default, only the unconnected ones are shown)
+ * display aliases for the listed individuals
+ * sort the view in ascending order by the number of individuals in the identified groups (by default, the groups are displayed in the order in which they were retrieved from the database.)
 
 ##### Notes:
-##### If the extension module ['huhwt-cce'](https://github.com/huhwt/huhwt-cce) is installed/activated, you can add the displayed people to the Clippings cart 'ℍ Clippings cart enhanced'.
+##### If the extension module ['huhwt-cce'](https://github.com/huhwt/huhwt-cce) is installed/activated, you can add the XREFs identifying the displayed individuals to the Clippings cart 'ℍ Clippings cart enhanced'. This option is represented by a shopping basket/shopping cart icon in the view.
 
 
 Installation and upgrading

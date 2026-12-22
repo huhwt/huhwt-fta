@@ -79,6 +79,12 @@ msgstr "Namenprüfung ausgeführt nur für Tabellenfeld"
 msgid "Family trees Assistant"
 msgstr "Stammbaum Verwaltung - Assistent"
 
+msgid "%s individuals are listed in this tree"
+msgstr "%s Personen sind in diesem Stammbaum aufgeführt"
+
+msgid "%s individuals are related to "
+msgstr "%s Personen sind verbunden mit "
+
 msgid "%s individuals are not related to "
 msgstr "%s Personen sind nicht verbunden mit "
 
@@ -87,3 +93,9 @@ msgstr "Gruppe "
 
 msgid "execute"
 msgstr "Aktualisieren"
+
+msgid "This module expands functions of managing family trees—‘Find duplicate individuals’ and ‘Find unrelated individuals’."
+msgstr "Das Modul erweitert Funktionen in der Verwaltung von Stammbäumen – 'Auffinden doppelter Personen' und 'Auffinden unverbundener Personen'."
+
+msgid "Sort by counts"
+msgstr "Nach Anzahlen sortieren"

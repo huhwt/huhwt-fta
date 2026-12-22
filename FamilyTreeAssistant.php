@@ -87,8 +87,8 @@ class FamilyTreeAssistant extends AbstractModule implements ModuleCustomInterfac
     private const ROUTE_DEFAULT = 'huhwt-mult-treeview';
     private const ROUTE_URL = '/tree/{tree}/mult-treeview&xrefs={xrefs}';
 
-    private $huh;
-    private $huh_short;
+    private string $huh;
+    private string $huh_short;
 
     public function __construct() {
       $this->huh = json_decode('"\u210D"') . "&" . json_decode('"\u210D"') . "wt";
@@ -114,7 +114,7 @@ class FamilyTreeAssistant extends AbstractModule implements ModuleCustomInterfac
      * @return string
      */
     public function customModuleVersion(): string {
-        return '2.2.5.0';
+        return '2.2.6.0';
     }
 
     /**
@@ -124,7 +124,7 @@ class FamilyTreeAssistant extends AbstractModule implements ModuleCustomInterfac
      * @return string
      */
     public function customModuleLatestVersionUrl(): string {
-        return 'https://github.com/huhwt/huhwt-mtv/blob/master/latest-version.txt';
+        return 'https://github.com/huhwt/huhwt-fta/blob/master/latest-version.txt';
     }
 
     /**
@@ -134,7 +134,7 @@ class FamilyTreeAssistant extends AbstractModule implements ModuleCustomInterfac
      * @return string
      */
     public function customModuleSupportUrl(): string {
-        return 'https://github.com/huhwt/huhwt-mtv/issues';
+        return 'https://github.com/huhwt/huhwt-fta';
     }
 
     /**
@@ -180,7 +180,7 @@ class FamilyTreeAssistant extends AbstractModule implements ModuleCustomInterfac
 
     public function description(): string 
     {
-        return I18N::translate('A treeview-diagram, showing the ancestors and descendants of an individual.');
+        return I18N::translate("This module expands functions of managing family trees—‘Find duplicate individuals’ and ‘Find unrelated individuals’.");
     }
 
     /**
@@ -191,20 +191,19 @@ class FamilyTreeAssistant extends AbstractModule implements ModuleCustomInterfac
     /**
      * Raw content, to be added at the end of the <head> element.
      * Typically, this will be <link> and <meta> elements.
+     * EW.H - MOD ... - Style element will be mapped by explicit customized admin___.phtml
      *
      * @return string
      */
     public function headContent(): string
     {
-        return view("{$this->name()}::style", [
-            'path' => $this->assetUrl('css/huhwt.MTV.css'),
-        ]);
+        return '';
     }
 
     /**
      * Raw content, to be added at the end of the <body> element.
      * Typically, this will be <script> elements.
-     * EW.H - MOD ... - Script element will be mapped by explicit customized adminMTV.phtml
+     * EW.H - MOD ... - Script element will be mapped by explicit customized admin___.phtml
      * @return string
      */
     public function bodyContent(): string
@@ -259,6 +258,7 @@ class FamilyTreeAssistant extends AbstractModule implements ModuleCustomInterfac
         View::registerCustomView('::layouts/adminUIC', $this->name() . '::layouts/adminUIC');
         View::registerCustomView('::admin/trees-unconnectedUIC', $this->name() . '::admin/trees-unconnectedUIC');
 
+        View::registerCustomView('::components/checkbox-inline', $this->name() . '::components/FTAcheckbox-inline');
     }
 
 }

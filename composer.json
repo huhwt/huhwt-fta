@@ -1,0 +1,37 @@
+{
+    "name": "huhwt/huhwt-fta",
+    "description": "Webtrees 'Family tree assistant' – Admin panel: Enhanced views of duplicated individuals and unconnected individuals",
+    "license": [
+        "GPL-3.0-or-later"
+    ],
+    "keywords": [
+        "webtrees",
+        "custom module"
+    ],
+    "authors": [
+        {
+            "name": "EW.Heinrich",
+            "homepage": "https://github.com/huhwt",
+            "role": "Developer"
+        }
+    ],
+    "homepage": "https://github.com/huhwt/huhwt-fta",
+    "support": {
+        "issues": "https://github.com/huhwt/huhwt-fta/issues"
+    },
+    "repositories": [
+        {
+            "url": "https://github.com/huhwt/webtrees-common.git",
+            "type": "git"
+        }
+    ],
+    "require": {
+        "php": ">=8.3"
+    },
+    "conflict": {
+        "fisharebest/webtrees": "<2.2.3 || >=2.3"
+    },
+    "config": {
+        "prepend-autoloader": false
+    }
+}
